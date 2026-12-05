@@ -997,6 +997,12 @@
       Astra: { name: 'GPT-6-Astra', color: 'argon', role: 'Kiến trúc, chiến lược và chẩn đoán vấn đề có nhiều nguyên nhân.' }
     };
 
+    const catStepCounter = {};
+    DATA.forEach(item => {
+      catStepCounter[item.cat] = (catStepCounter[item.cat] || 0) + 1;
+      item.step = catStepCounter[item.cat];
+    });
+
     let activeView = 'antigravity';
     let activeCat = 'all';
     let searchTerm = '';
@@ -1058,7 +1064,7 @@
           <td data-label="Mức suy nghĩ" class="col-compact col-level">${renderLevelBadge(recommendation.level)}</td>`;
       return `
         <tr>
-          <td data-label="Công việc" class="task-text">${highlightText(item.task, query)}</td>
+          <td data-label="Công việc" class="task-text">${item.step}. ${highlightText(item.task, query)}</td>
           ${choices}
           <td data-label="Lý do" class="reason-text">${highlightText(recommendation.reason, query)}</td>
         </tr>`;
